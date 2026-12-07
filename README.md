@@ -27,17 +27,17 @@ Stop:
 docker compose down
 ```
 
-## Deploy on docker-01 (`192.168.1.149`)
+## Deploy on docker-01 (`192.168.1.148`)
 
 Example:
 
 ```bash
 # from this machine
-rsync -av --exclude node_modules --exclude .next ./ adrian@192.168.1.149:~/camera/
-ssh adrian@192.168.1.149 "cd ~/camera && docker compose up -d --build"
+rsync -av --exclude node_modules --exclude .next ./ adrian@192.168.1.148:~/camera/
+ssh adrian@192.168.1.148 "cd ~/camera && docker compose up -d --build"
 ```
 
-Then open `http://192.168.1.149:3010`.
+Then open `http://192.168.1.148:3010`.
 
 ## Content
 
