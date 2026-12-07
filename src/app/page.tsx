@@ -20,16 +20,16 @@ export default function Home() {
       </p>
       <div className="mt-10 flex flex-wrap items-center gap-4">
         <Link
-          href={firstLesson ? `/course/${firstLesson.slug}` : "/course"}
+          href="/cards"
           className="inline-flex items-center bg-[var(--ink)] px-5 py-3 text-sm font-medium text-[var(--paper)] transition-colors hover:bg-[var(--accent)]"
         >
-          Start first lesson
+          Open R50 cards
         </Link>
         <Link
-          href="/course"
+          href={firstLesson ? `/course/${firstLesson.slug}` : "/course"}
           className="inline-flex items-center px-5 py-3 text-sm font-medium text-[var(--muted)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
         >
-          View full outline
+          Start first lesson
         </Link>
       </div>
     </main>

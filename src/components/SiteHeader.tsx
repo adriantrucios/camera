@@ -8,6 +8,9 @@ export function SiteHeader() {
           Camera
         </Link>
         <nav className="flex items-center gap-6 text-sm text-[var(--muted)]">
+          <Link href="/cards" className="transition-colors hover:text-[var(--ink)]">
+            R50 Cards
+          </Link>
           <Link href="/course" className="transition-colors hover:text-[var(--ink)]">
             Course
           </Link>

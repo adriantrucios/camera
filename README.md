@@ -41,4 +41,7 @@ Then open `http://192.168.1.149:3010`.
 
 ## Content
 
-Lessons live in `src/content/lessons.ts`. Add or edit entries there — pages pick them up automatically.
+- Lessons: `src/content/lessons.ts`
+- Canon R50 reference cards: `src/content/cards.ts` (from `Canon_R50_Photo_Cards.pdf`)
+
+Routes: `/course`, `/cards`, `/cards/[slug]`.
