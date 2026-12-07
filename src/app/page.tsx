@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ExampleMedia } from "@/components/ExampleMedia";
+import { getCards } from "@/content/cards";
 import {
   fieldMeta,
   fieldRecipes,
@@ -6,7 +8,6 @@ import {
   r50Controls,
   troubleTable,
 } from "@/content/field";
-import { getCards } from "@/content/cards";
 
 export default function Home() {
   const cards = getCards();
@@ -21,6 +22,11 @@ export default function Home() {
           Field sheet
         </h1>
         <p className="mt-4 text-lg leading-7 text-[var(--muted)]">{fieldMeta.rule}</p>
+        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+          Examples start as illustrations. Drop your own R50 frames into{" "}
+          <code className="font-mono text-[var(--ink)]">public/examples/photos/</code> and register
+          them in <code className="font-mono text-[var(--ink)]">src/content/examples.ts</code>.
+        </p>
       </div>
 
       <section className="mt-8 grid gap-3 sm:grid-cols-4">
@@ -37,6 +43,36 @@ export default function Home() {
             <p className="mt-1 text-sm text-[var(--muted)]">{card.summary}</p>
           </Link>
         ))}
+      </section>
+
+      <section className="mt-12">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="font-display text-3xl font-semibold uppercase text-[var(--ink)]">
+            Examples by scene
+          </h2>
+          <p className="text-sm text-[var(--muted)]">See the look, then dial the recipe</p>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {fieldRecipes.map((recipe, index) => (
+            <article key={recipe.id} className="panel overflow-hidden">
+              <ExampleMedia example={recipe.example} priority={index < 3} />
+              <div className="space-y-3 p-4">
+                <h3 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
+                  {recipe.scene}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  <span className="setting-chip">{recipe.mode}</span>
+                  <span className="setting-chip">{recipe.aperture}</span>
+                  <span className="setting-chip">{recipe.shutter}</span>
+                  <span className="setting-chip">ISO {recipe.iso}</span>
+                </div>
+                <p className="text-sm leading-6 text-[var(--muted)]">{recipe.notes}</p>
+                <p className="text-xs leading-5 text-[var(--steel)]">{recipe.r50}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="mt-12">

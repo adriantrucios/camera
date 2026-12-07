@@ -1,3 +1,5 @@
+import type { ExampleAsset } from "./examples";
+
 export type CardUseCase = {
   title: string;
   range: string;
@@ -33,6 +35,7 @@ export type PhotoCard = {
     body: string[];
   };
   relatedScenes: string[];
+  example: ExampleAsset;
 };
 
 export const cards: PhotoCard[] = [
@@ -90,6 +93,11 @@ export const cards: PhotoCard[] = [
       "Screen shows F00 → lens not detected. Mount/extend the kit zoom.",
     ],
     relatedScenes: ["portrait", "day-skyline", "bokeh-lights", "silky"],
+    example: {
+      id: "card-aperture",
+      caption: "Wide open melts the background · stopped down keeps the scene sharp",
+      alt: "Side-by-side comparison of shallow versus deep depth of field",
+    },
   },
   {
     slug: "shutter",
@@ -149,6 +157,11 @@ export const cards: PhotoCard[] = [
       "Self-timer: RIGHT on the pad (use 2s on tripod).",
     ],
     relatedScenes: ["action", "street", "pan", "night-skyline", "silky", "ghost-crowd"],
+    example: {
+      id: "card-shutter",
+      caption: "Fast shutter freezes · slow shutter streaks motion",
+      alt: "Side-by-side comparison of frozen action versus motion blur",
+    },
   },
   {
     slug: "iso",
@@ -205,6 +218,11 @@ export const cards: PhotoCard[] = [
       "Rule: stay at 100 until shutter or aperture forces you up.",
     ],
     relatedScenes: ["day-skyline", "indoor", "night-skyline"],
+    example: {
+      id: "card-iso",
+      caption: "ISO 100 stays clean · high ISO buys shutter speed with noise",
+      alt: "Side-by-side comparison of clean low ISO versus noisy high ISO",
+    },
   },
   {
     slug: "exposure",
@@ -255,6 +273,11 @@ export const cards: PhotoCard[] = [
       "Av/Tv: use exposure compensation when snow, stage lights, or backlit faces fool the meter.",
     ],
     relatedScenes: ["day-skyline", "night-skyline", "ghost-crowd", "silky"],
+    example: {
+      id: "card-exposure",
+      caption: "Aim for usable tones · blown whites lose detail forever in JPEG",
+      alt: "Side-by-side comparison of correct exposure versus blown highlights",
+    },
   },
 ];
 

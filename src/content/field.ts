@@ -1,3 +1,5 @@
+import type { ExampleAsset } from "./examples";
+
 export type FieldRecipe = {
   id: string;
   scene: string;
@@ -8,6 +10,7 @@ export type FieldRecipe = {
   focus: string;
   notes: string;
   r50: string;
+  example: ExampleAsset;
 };
 
 export type TroubleRow = {
@@ -38,6 +41,11 @@ export const fieldRecipes: FieldRecipe[] = [
     focus: "AF-S · single point on main subject",
     notes: "If bright sky goes white, dial exposure comp −0.7 to −1.3.",
     r50: "Mode dial → Av. Turn rear dial for f-number. ISO button on top → 100.",
+    example: {
+      id: "day-skyline",
+      caption: "f/8 · ISO 100 · Av — sharp near to far",
+      alt: "Daytime city skyline with sharp detail from near railing to distant buildings",
+    },
   },
   {
     id: "night-skyline",
@@ -49,6 +57,11 @@ export const fieldRecipes: FieldRecipe[] = [
     focus: "AF once, then MF lock",
     notes: "Tripod + 2s timer. Raise shutter until exposure scale ≈ 0. Shoot RAW.",
     r50: "Mode → M. Dial = shutter. UP key switches dial to aperture. ISO button → 100. RIGHT = self-timer.",
+    example: {
+      id: "night-skyline",
+      caption: 'M · f/8–f/11 · 2"–30" · ISO 100 · tripod',
+      alt: "Night city skyline with glowing windows and light trails from a long exposure",
+    },
   },
   {
     id: "portrait",
@@ -60,6 +73,11 @@ export const fieldRecipes: FieldRecipe[] = [
     focus: "AF-S · eye / nearest eye",
     notes: "Stand close, put background far. Kit zoom wide open (lowest f it allows).",
     r50: "Av + widest aperture. If shutter drops under 1/60, raise ISO.",
+    example: {
+      id: "portrait",
+      caption: "Av · widest f · eye focus · background melts",
+      alt: "Portrait with sharp eyes and a softly blurred background from a wide aperture",
+    },
   },
   {
     id: "action",
@@ -71,6 +89,11 @@ export const fieldRecipes: FieldRecipe[] = [
     focus: "AF-C · track subject",
     notes: "If aperture blinks at max open and still dark, raise ISO more.",
     r50: "Mode → Tv. Dial = shutter. ISO button as needed. AF method → Servo / continuous.",
+    example: {
+      id: "action",
+      caption: "Tv · 1/500+ · AF-C — freeze the stride",
+      alt: "Child running frozen mid-stride with a fast shutter speed",
+    },
   },
   {
     id: "street",
@@ -82,6 +105,11 @@ export const fieldRecipes: FieldRecipe[] = [
     focus: "AF-C or AF-S",
     notes: "Safe handheld baseline. Step closer instead of cropping later.",
     r50: "Tv at 1/250 is the safe default outdoors.",
+    example: {
+      id: "street",
+      caption: "1/125–1/250 · safe handheld street baseline",
+      alt: "People walking on a city sidewalk frozen with a moderate shutter speed",
+    },
   },
   {
     id: "pan",
@@ -93,6 +121,11 @@ export const fieldRecipes: FieldRecipe[] = [
     focus: "AF-C",
     notes: "Swing with the subject; keep shutter pressed while moving. Expect many misses.",
     r50: "Tv → 1/40 as a start. Burst if available.",
+    example: {
+      id: "pan",
+      caption: "Tv · 1/25–1/60 · pan with the subject",
+      alt: "Cyclist relatively sharp with streaked background from a panning shutter",
+    },
   },
   {
     id: "silky",
@@ -104,6 +137,11 @@ export const fieldRecipes: FieldRecipe[] = [
     focus: "AF then MF",
     notes: "Tripod required. Daylight needs 6–10 stop ND or the frame goes white.",
     r50: "M + ISO 100 + 2s timer. Past 30s → BULB (keep turning shutter left).",
+    example: {
+      id: "silky",
+      caption: 'Tripod · 1"–10" · ISO 100 · silky water',
+      alt: "Waterfall with smooth silky water from a long shutter on a tripod",
+    },
   },
   {
     id: "ghost-crowd",
@@ -115,6 +153,11 @@ export const fieldRecipes: FieldRecipe[] = [
     focus: "AF on object, then MF",
     notes: "Object sharp, people blur. Daytime: ND filter.",
     r50: "Same long-exposure checklist as night skyline.",
+    example: {
+      id: "ghost-crowd",
+      caption: 'Still subject sharp · crowd ghosts at 1"–5"',
+      alt: "Sharp statue with ghosted walking crowd from a multi-second exposure",
+    },
   },
   {
     id: "indoor",
@@ -126,6 +169,11 @@ export const fieldRecipes: FieldRecipe[] = [
     focus: "AF-S on face",
     notes: "Noise beats blur. Prefer window light over ceiling-only light.",
     r50: "Av wide open → raise ISO until shutter is safe.",
+    example: {
+      id: "indoor",
+      caption: "Widest f · ISO 800–1600 · keep shutter safe",
+      alt: "Indoor window-light portrait at higher ISO for a handholdable shutter",
+    },
   },
   {
     id: "bokeh-lights",
@@ -137,6 +185,11 @@ export const fieldRecipes: FieldRecipe[] = [
     focus: "AF on subject in front of lights",
     notes: "Subject close, lights far. Kit lens: zoom longer + stand closer for more blur.",
     r50: "Av + lowest f. If dark, ISO up — don’t slow shutter into handshake.",
+    example: {
+      id: "bokeh-lights",
+      caption: "Widest f · subject near · lights far",
+      alt: "Foreground subject with round creamy bokeh from distant night lights",
+    },
   },
 ];
 

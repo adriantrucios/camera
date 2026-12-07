@@ -44,5 +44,6 @@ Then open `http://192.168.1.148:3010`.
 - Field sheet (home): `src/content/field.ts`
 - Cards: `src/content/cards.ts` (from `Canon_R50_Photo_Cards.pdf`)
 - Lessons: `src/content/lessons.ts`
+- Examples: illustrations in `public/examples/illustrations/`; your R50 photos in `public/examples/photos/` (register in `src/content/examples.ts`)
 
 Routes: `/`, `/cards`, `/cards/[slug]`, `/course`.

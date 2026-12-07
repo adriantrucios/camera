@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExampleMedia } from "@/components/ExampleMedia";
 import { ScaleBar } from "@/components/ScaleBar";
 import type { PhotoCard } from "@/content/cards";
 import { fieldRecipes } from "@/content/field";
@@ -23,6 +24,8 @@ export function PhotoCardView({ card }: PhotoCardViewProps) {
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--muted)]">{card.summary}</p>
       </header>
+
+      <ExampleMedia example={card.example} priority className="w-full" />
 
       <section className="panel p-5">
         <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
