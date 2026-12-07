@@ -1,37 +1,134 @@
 import Link from "next/link";
-import { course, getLessons } from "@/content/lessons";
+import {
+  fieldMeta,
+  fieldRecipes,
+  longExposureChecklist,
+  r50Controls,
+  troubleTable,
+} from "@/content/field";
+import { getCards } from "@/content/cards";
 
 export default function Home() {
-  const firstLesson = getLessons()[0];
+  const cards = getCards();
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 py-16 sm:py-24">
-      <p className="mb-4 text-xs font-medium uppercase tracking-[0.22em] text-[var(--muted)]">
-        Beginner DSLR / mirrorless
-      </p>
-      <h1 className="font-display max-w-2xl text-5xl leading-[1.05] tracking-tight text-[var(--ink)] sm:text-7xl">
-        {course.title}
-      </h1>
-      <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
-        {course.tagline}
-      </p>
-      <p className="mt-4 max-w-xl text-base leading-7 text-[var(--muted)]">
-        {course.promise}
-      </p>
-      <div className="mt-10 flex flex-wrap items-center gap-4">
-        <Link
-          href="/cards"
-          className="inline-flex items-center bg-[var(--ink)] px-5 py-3 text-sm font-medium text-[var(--paper)] transition-colors hover:bg-[var(--accent)]"
-        >
-          Open R50 cards
-        </Link>
-        <Link
-          href={firstLesson ? `/course/${firstLesson.slug}` : "/course"}
-          className="inline-flex items-center px-5 py-3 text-sm font-medium text-[var(--muted)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
-        >
-          Start first lesson
-        </Link>
+    <main className="mx-auto w-full max-w-6xl px-5 py-10 sm:py-14">
+      <div className="max-w-3xl">
+        <p className="font-mono text-xs text-[var(--muted)]">
+          {fieldMeta.camera} · {fieldMeta.kit}
+        </p>
+        <h1 className="font-display mt-2 text-5xl font-semibold uppercase leading-none tracking-tight text-[var(--ink)] sm:text-7xl">
+          Field sheet
+        </h1>
+        <p className="mt-4 text-lg leading-7 text-[var(--muted)]">{fieldMeta.rule}</p>
       </div>
+
+      <section className="mt-8 grid gap-3 sm:grid-cols-4">
+        {cards.map((card) => (
+          <Link
+            key={card.slug}
+            href={`/cards/${card.slug}`}
+            className="panel px-4 py-4 transition-colors hover:border-[var(--steel)]"
+          >
+            <p className="font-mono text-xs text-[var(--muted)]">0{card.order}</p>
+            <p className="font-display mt-1 text-2xl font-semibold uppercase text-[var(--ink)]">
+              {card.title}
+            </p>
+            <p className="mt-1 text-sm text-[var(--muted)]">{card.summary}</p>
+          </Link>
+        ))}
+      </section>
+
+      <section className="mt-12">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="font-display text-3xl font-semibold uppercase text-[var(--ink)]">
+            Dial by scene
+          </h2>
+          <p className="text-sm text-[var(--muted)]">Mode · f · shutter · ISO — then confirm ±0</p>
+        </div>
+
+        <div className="mt-4 overflow-x-auto border border-[var(--line)]">
+          <table className="min-w-[64rem] w-full text-left text-sm">
+            <thead className="bg-[var(--ink)] text-[var(--panel)]">
+              <tr>
+                <th className="px-3 py-3 font-medium">Scene</th>
+                <th className="px-3 py-3 font-medium">Mode</th>
+                <th className="px-3 py-3 font-medium">Aperture</th>
+                <th className="px-3 py-3 font-medium">Shutter</th>
+                <th className="px-3 py-3 font-medium">ISO</th>
+                <th className="px-3 py-3 font-medium">Focus</th>
+                <th className="px-3 py-3 font-medium">R50</th>
+              </tr>
+            </thead>
+            <tbody className="bg-[var(--panel)]">
+              {fieldRecipes.map((recipe) => (
+                <tr key={recipe.id} className="border-t border-[var(--line)] align-top">
+                  <td className="px-3 py-3">
+                    <p className="font-medium text-[var(--ink)]">{recipe.scene}</p>
+                    <p className="mt-1 text-xs leading-5 text-[var(--muted)]">{recipe.notes}</p>
+                  </td>
+                  <td className="px-3 py-3 font-mono font-medium text-[var(--accent)]">
+                    {recipe.mode}
+                  </td>
+                  <td className="px-3 py-3 font-mono">{recipe.aperture}</td>
+                  <td className="px-3 py-3 font-mono">{recipe.shutter}</td>
+                  <td className="px-3 py-3 font-mono">{recipe.iso}</td>
+                  <td className="px-3 py-3 text-[var(--muted)]">{recipe.focus}</td>
+                  <td className="px-3 py-3 text-[var(--muted)]">{recipe.r50}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="panel p-5">
+          <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
+            R50 controls
+          </h2>
+          <ul className="mt-4 divide-y divide-[var(--line)]">
+            {r50Controls.map((row) => (
+              <li key={row.control} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]">
+                <span className="font-mono text-sm font-medium text-[var(--steel)]">
+                  {row.control}
+                </span>
+                <span className="text-sm leading-6 text-[var(--ink)]/90">{row.does}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="panel p-5">
+          <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
+            If it looks wrong
+          </h2>
+          <ul className="mt-4 divide-y divide-[var(--line)]">
+            {troubleTable.map((row) => (
+              <li key={row.problem} className="py-3">
+                <p className="font-medium text-[var(--ink)]">{row.problem}</p>
+                <p className="mt-1 text-sm leading-6 text-[var(--muted)]">{row.fix}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="mt-12 panel p-5">
+        <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
+          Long exposure checklist
+        </h2>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {longExposureChecklist.map((item) => (
+            <div
+              key={item}
+              className="border border-[var(--line)] bg-white px-3 py-3 text-sm text-[var(--ink)]"
+            >
+              {item}
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,25 +1,47 @@
+import Link from "next/link";
 import { ScaleBar } from "@/components/ScaleBar";
 import type { PhotoCard } from "@/content/cards";
+import { fieldRecipes } from "@/content/field";
 
 type PhotoCardViewProps = {
   card: PhotoCard;
 };
 
 export function PhotoCardView({ card }: PhotoCardViewProps) {
+  const scenes = fieldRecipes.filter((recipe) =>
+    card.relatedScenes.includes(recipe.id),
+  );
+
   return (
-    <article className="space-y-10">
+    <article className="space-y-8">
       <header>
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
-          Card {String(card.order).padStart(1, "0")}/4 · Canon EOS R50
+        <p className="font-mono text-xs text-[var(--muted)]">
+          R50 card {card.order}/4 · {card.short}
         </p>
-        <h1 className="font-display mt-3 text-4xl tracking-tight text-[var(--ink)] sm:text-5xl">
+        <h1 className="font-display mt-2 text-5xl font-semibold uppercase tracking-tight text-[var(--ink)] sm:text-6xl">
           {card.title}
         </h1>
-        <p className="mt-2 text-lg text-[var(--muted)]">{card.subtitle}</p>
-        <p className="mt-4 text-base leading-7 text-[var(--ink)]/90">{card.summary}</p>
+        <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--muted)]">{card.summary}</p>
       </header>
 
-      <section className="space-y-6 border border-[var(--line)] bg-[var(--paper)]/70 px-5 py-6">
+      <section className="panel p-5">
+        <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
+          Set this
+        </h2>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {card.setThis.map((item) => (
+            <div
+              key={item.label}
+              className="flex items-center justify-between gap-3 border border-[var(--line)] bg-white px-3 py-3"
+            >
+              <span className="text-sm text-[var(--muted)]">{item.label}</span>
+              <span className="setting-chip">{item.value}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="panel space-y-6 p-5">
         <ScaleBar scale={card.scale} />
         {card.extraScale ? <ScaleBar scale={card.extraScale} /> : null}
         {card.scaleNote ? (
@@ -28,31 +50,29 @@ export function PhotoCardView({ card }: PhotoCardViewProps) {
       </section>
 
       <section>
-        <h2 className="font-display text-2xl text-[var(--ink)]">When to use it</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
+          When
+        </h2>
+        <div className="mt-3 divide-y divide-[var(--line)] border border-[var(--line)] bg-[var(--panel)]">
           {card.useCases.map((useCase) => (
             <div
               key={useCase.title}
-              className="border border-[var(--line)] bg-[var(--paper)]/60 px-4 py-4"
+              className="grid gap-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start"
             >
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-display text-lg text-[var(--ink)]">{useCase.title}</h3>
-                <span className="shrink-0 font-mono text-xs text-[var(--accent)]">
-                  {useCase.range}
-                </span>
+              <div>
+                <p className="font-medium text-[var(--ink)]">{useCase.title}</p>
+                <p className="mt-1 text-sm leading-6 text-[var(--muted)]">{useCase.note}</p>
               </div>
-              <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{useCase.note}</p>
+              <span className="setting-chip w-fit">{useCase.range}</span>
             </div>
           ))}
         </div>
       </section>
 
       {card.callout ? (
-        <section className="border-l-2 border-[var(--accent)] bg-[var(--paper-deep)]/70 px-5 py-4">
-          <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--muted)]">
-            {card.callout.title}
-          </h2>
-          <div className="mt-3 space-y-2 text-sm leading-6 text-[var(--ink)]/90">
+        <section className="border-l-4 border-[var(--accent)] bg-[var(--accent-dim)]/50 px-4 py-4">
+          <h2 className="font-medium text-[var(--ink)]">{card.callout.title}</h2>
+          <div className="mt-2 space-y-2 text-sm leading-6 text-[var(--ink)]/90">
             {card.callout.body.map((line) => (
               <p key={line}>{line}</p>
             ))}
@@ -60,48 +80,52 @@ export function PhotoCardView({ card }: PhotoCardViewProps) {
         </section>
       ) : null}
 
-      {card.recipes ? (
+      {scenes.length > 0 ? (
         <section>
-          <h2 className="font-display text-2xl text-[var(--ink)]">Quick recipes</h2>
-          <ul className="mt-4 divide-y divide-[var(--line)] border-y border-[var(--line)]">
-            {card.recipes.map((recipe) => (
-              <li
-                key={recipe.title}
-                className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-              >
-                <span className="font-medium text-[var(--ink)]">{recipe.title}</span>
-                <span className="font-mono text-sm text-[var(--muted)]">{recipe.settings}</span>
-              </li>
-            ))}
-          </ul>
+          <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
+            Dial these scenes
+          </h2>
+          <div className="mt-3 overflow-x-auto border border-[var(--line)]">
+            <table className="min-w-full text-left text-sm">
+              <thead className="bg-[var(--ink)] text-[var(--panel)]">
+                <tr>
+                  <th className="px-3 py-2 font-medium">Scene</th>
+                  <th className="px-3 py-2 font-medium">Mode</th>
+                  <th className="px-3 py-2 font-medium">f</th>
+                  <th className="px-3 py-2 font-medium">Shutter</th>
+                  <th className="px-3 py-2 font-medium">ISO</th>
+                </tr>
+              </thead>
+              <tbody className="bg-[var(--panel)]">
+                {scenes.map((scene) => (
+                  <tr key={scene.id} className="border-t border-[var(--line)]">
+                    <td className="px-3 py-2 text-[var(--ink)]">{scene.scene}</td>
+                    <td className="px-3 py-2 font-mono">{scene.mode}</td>
+                    <td className="px-3 py-2 font-mono">{scene.aperture}</td>
+                    <td className="px-3 py-2 font-mono">{scene.shutter}</td>
+                    <td className="px-3 py-2 font-mono">{scene.iso}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-sm text-[var(--muted)]">
+            Full sheet with R50 steps:{" "}
+            <Link href="/" className="text-[var(--steel)] underline-offset-2 hover:underline">
+              Field sheet
+            </Link>
+          </p>
         </section>
       ) : null}
 
-      {card.checklist ? (
-        <section>
-          <h2 className="font-display text-2xl text-[var(--ink)]">Long exposure checklist</h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {card.checklist.map((item) => (
-              <li
-                key={item}
-                className="flex items-center gap-3 border border-[var(--line)] bg-[var(--paper)]/60 px-4 py-3 text-sm text-[var(--ink)]"
-              >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <section className="bg-[var(--ink)] px-5 py-6 text-[var(--paper)]">
-        <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--paper)]/55">
-          On your R50
+      <section className="bg-[var(--ink)] px-5 py-5 text-[var(--panel)]">
+        <h2 className="font-display text-xl font-semibold uppercase tracking-wide">
+          On the R50
         </h2>
-        <ul className="mt-4 space-y-3">
+        <ul className="mt-3 space-y-2">
           {card.r50.map((tip) => (
-            <li key={tip} className="flex gap-3 text-sm leading-6 text-[var(--paper)]/90">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+            <li key={tip} className="flex gap-3 text-sm leading-6 text-[var(--panel)]/90">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--accent)]" />
               <span>{tip}</span>
             </li>
           ))}

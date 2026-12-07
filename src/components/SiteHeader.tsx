@@ -2,14 +2,17 @@ import Link from "next/link";
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-[var(--line)] bg-[var(--paper)]/80 backdrop-blur-sm">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-4">
-        <Link href="/" className="font-display text-xl tracking-tight text-[var(--ink)]">
-          Camera
+    <header className="border-b border-[var(--line)] bg-[var(--panel)]/90 backdrop-blur-sm">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3">
+        <Link href="/" className="font-display text-2xl font-semibold text-[var(--ink)]">
+          CAMERA
         </Link>
-        <nav className="flex items-center gap-6 text-sm text-[var(--muted)]">
+        <nav className="flex items-center gap-5 text-sm font-medium text-[var(--muted)]">
+          <Link href="/" className="transition-colors hover:text-[var(--ink)]">
+            Field sheet
+          </Link>
           <Link href="/cards" className="transition-colors hover:text-[var(--ink)]">
-            R50 Cards
+            Cards
           </Link>
           <Link href="/course" className="transition-colors hover:text-[var(--ink)]">
             Course

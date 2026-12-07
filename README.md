@@ -1,6 +1,6 @@
 # Camera
 
-A small beginner course on taking better photos with a DSLR or mirrorless camera.
+Canon EOS R50 field guide: dialable scene recipes, reference cards, and a beginner course.
 
 Stack: **Next.js** + **Docker**. Runs self-contained — no external database.
 
@@ -41,7 +41,8 @@ Then open `http://192.168.1.148:3010`.
 
 ## Content
 
+- Field sheet (home): `src/content/field.ts`
+- Cards: `src/content/cards.ts` (from `Canon_R50_Photo_Cards.pdf`)
 - Lessons: `src/content/lessons.ts`
-- Canon R50 reference cards: `src/content/cards.ts` (from `Canon_R50_Photo_Cards.pdf`)
 
-Routes: `/course`, `/cards`, `/cards/[slug]`.
+Routes: `/`, `/cards`, `/cards/[slug]`, `/course`.

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
+import { Barlow_Condensed, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
-const display = Fraunces({
+const display = Barlow_Condensed({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
-const body = Source_Sans_3({
+const body = IBM_Plex_Sans({
   variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const mono = IBM_Plex_Mono({
@@ -21,11 +23,11 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Camera",
+    default: "Camera · R50 field guide",
     template: "%s · Camera",
   },
   description:
-    "A small beginner course on taking better photos with a DSLR or mirrorless camera.",
+    "Canon EOS R50 field cards: dialable recipes for aperture, shutter, ISO, and exposure.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

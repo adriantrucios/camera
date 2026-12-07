@@ -48,7 +48,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
       </h1>
       <p className="mt-4 text-lg leading-8 text-[var(--muted)]">{lesson.summary}</p>
 
-      <div className="mt-8 border-l-2 border-[var(--accent)] bg-[var(--paper-deep)]/60 px-5 py-4">
+      <div className="mt-8 border-l-4 border-[var(--accent)] bg-[var(--accent-dim)]/50 px-5 py-4">
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--muted)]">
           Goal
         </p>
@@ -88,7 +88,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
             {lesson.examples.map((example) => (
               <article
                 key={example.title}
-                className="border border-[var(--line)] bg-[var(--paper)]/70 px-5 py-5"
+                className="panel px-5 py-5"
               >
                 <h3 className="font-display text-xl text-[var(--ink)]">{example.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
@@ -113,21 +113,21 @@ export default async function LessonPage({ params }: LessonPageProps) {
           </ol>
         </section>
 
-        <section className="border border-[var(--ink)]/15 bg-[var(--ink)] px-6 py-7 text-[var(--paper)]">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--paper)]/60">
-            Practice
-          </p>
-          <h2 className="font-display mt-2 text-2xl">{lesson.practice.title}</h2>
-          <p className="mt-3 text-base leading-7 text-[var(--paper)]/80">
+        <section className="bg-[var(--ink)] px-6 py-7 text-[var(--panel)]">
+          <p className="text-xs font-medium text-[var(--panel)]/60">Practice</p>
+          <h2 className="font-display mt-2 text-2xl font-semibold uppercase">
+            {lesson.practice.title}
+          </h2>
+          <p className="mt-3 text-base leading-7 text-[var(--panel)]/80">
             {lesson.practice.goal}
           </p>
-          <ol className="mt-5 list-decimal space-y-2 pl-5 text-base leading-7 text-[var(--paper)]/90">
+          <ol className="mt-5 list-decimal space-y-2 pl-5 text-base leading-7 text-[var(--panel)]/90">
             {lesson.practice.steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
           </ol>
-          <p className="mt-5 border-t border-[var(--paper)]/20 pt-4 text-sm leading-6 text-[var(--paper)]/75">
-            <span className="font-medium text-[var(--paper)]">Done when. </span>
+          <p className="mt-5 border-t border-[var(--panel)]/20 pt-4 text-sm leading-6 text-[var(--panel)]/75">
+            <span className="font-medium text-[var(--panel)]">Done when. </span>
             {lesson.practice.successLooksLike}
           </p>
         </section>

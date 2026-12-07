@@ -32,26 +32,20 @@ export default async function CardPage({ params }: CardPageProps) {
   const { previous, next } = getAdjacentCards(slug);
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-14 sm:py-20">
-      <Link
-        href="/cards"
-        className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
-      >
-        ← All cards
+    <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:py-14">
+      <Link href="/cards" className="text-sm text-[var(--muted)] hover:text-[var(--ink)]">
+        ← Cards
       </Link>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <PhotoCardView card={card} />
       </div>
 
-      <div className="mt-16 flex flex-col gap-4 border-t border-[var(--line)] pt-8 sm:flex-row sm:justify-between">
+      <div className="mt-12 flex flex-col gap-4 border-t border-[var(--line)] pt-6 sm:flex-row sm:justify-between">
         {previous ? (
-          <Link
-            href={`/cards/${previous.slug}`}
-            className="group text-sm text-[var(--muted)]"
-          >
-            <span className="block text-xs uppercase tracking-[0.14em]">Previous</span>
-            <span className="font-display text-lg text-[var(--ink)] group-hover:text-[var(--accent)]">
+          <Link href={`/cards/${previous.slug}`} className="text-sm text-[var(--muted)]">
+            <span className="block text-xs">Previous</span>
+            <span className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
               {previous.title}
             </span>
           </Link>
@@ -61,10 +55,10 @@ export default async function CardPage({ params }: CardPageProps) {
         {next ? (
           <Link
             href={`/cards/${next.slug}`}
-            className="group text-right text-sm text-[var(--muted)] sm:ml-auto"
+            className="text-right text-sm text-[var(--muted)] sm:ml-auto"
           >
-            <span className="block text-xs uppercase tracking-[0.14em]">Next</span>
-            <span className="font-display text-lg text-[var(--ink)] group-hover:text-[var(--accent)]">
+            <span className="block text-xs">Next</span>
+            <span className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
               {next.title}
             </span>
           </Link>

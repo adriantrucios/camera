@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f3efe6;
-  --paper-deep: #e7e0d2;
-  --ink: #1c1914;
-  --muted: #6b6458;
-  --line: #d4cbb8;
-  --accent: #b45309;
-  --accent-soft: #f0d9b8;
-  --shadow: rgba(28, 25, 20, 0.08);
-  --background: var(--paper);
+  --shell: #e8eef4;
+  --panel: #f7fafc;
+  --ink: #121820;
+  --muted: #5c6b7a;
+  --line: #c2cedb;
+  --accent: #c41e3a;
+  --accent-dim: #f2d5db;
+  --steel: #2f6f9f;
+  --ok: #1f7a4c;
+  --warn: #a15c00;
+  --background: var(--shell);
   --foreground: var(--ink);
 }
 
@@ -23,13 +25,27 @@
 
 body {
   background:
-    radial-gradient(ellipse 80% 50% at 10% -10%, var(--accent-soft), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, #dde5d8, transparent 50%),
-    var(--paper);
+    linear-gradient(180deg, #dfe8f1 0%, var(--shell) 28%, #edf2f7 100%);
   color: var(--ink);
-  font-family: var(--font-body), Georgia, serif;
+  font-family: var(--font-body), system-ui, sans-serif;
 }
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.setting-chip {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.55rem;
 }

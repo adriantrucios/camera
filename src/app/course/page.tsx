@@ -10,11 +10,9 @@ export default function CoursePage() {
   const lessons = getLessons();
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-14 sm:py-20">
-      <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-[var(--muted)]">
-        Outline
-      </p>
-      <h1 className="font-display text-4xl tracking-tight text-[var(--ink)] sm:text-5xl">
+    <main className="mx-auto w-full max-w-5xl px-5 py-10 sm:py-14">
+      <p className="font-mono text-xs text-[var(--muted)]">Outline</p>
+      <h1 className="font-display mt-2 text-5xl font-semibold uppercase tracking-tight text-[var(--ink)] sm:text-6xl">
         Course
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--muted)]">

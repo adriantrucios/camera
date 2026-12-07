@@ -11,17 +11,18 @@ export type CardScale = {
   values: string[];
 };
 
-export type Recipe = {
-  title: string;
-  settings: string;
+export type DialStep = {
+  label: string;
+  value: string;
 };
 
 export type PhotoCard = {
   slug: string;
   order: number;
   title: string;
-  subtitle: string;
+  short: string;
   summary: string;
+  setThis: DialStep[];
   scale: CardScale;
   extraScale?: CardScale;
   scaleNote?: string;
@@ -31,227 +32,229 @@ export type PhotoCard = {
     title: string;
     body: string[];
   };
-  recipes?: Recipe[];
-  checklist?: string[];
+  relatedScenes: string[];
 };
 
 export const cards: PhotoCard[] = [
   {
     slug: "aperture",
     order: 1,
-    title: "Aperture (f-stop)",
-    subtitle: "How much light · how much is sharp",
-    summary:
-      "Controls how much light reaches the sensor and how much of the scene stays in focus.",
+    title: "Aperture",
+    short: "f-stop",
+    summary: "Opening size: light in + how much stays sharp.",
+    setThis: [
+      { label: "Portraits", value: "f/1.8–f/4" },
+      { label: "Landscapes", value: "f/8–f/11" },
+      { label: "Day long-exp", value: "f/16–f/22 + ND" },
+      { label: "Bokeh lights", value: "widest" },
+    ],
     scale: {
-      label: "Aperture scale",
-      leftLabel: "Brighter · more light",
-      rightLabel: "Darker · less light",
+      label: "f-number → light",
+      leftLabel: "More light",
+      rightLabel: "Less light",
       values: ["f/1.8", "f/2.8", "f/4", "f/5.6", "f/8", "f/11", "f/16", "f/22"],
     },
     extraScale: {
-      label: "Depth of field",
-      leftLabel: "Shallow · blurred background",
-      rightLabel: "Deep · everything sharp",
+      label: "f-number → sharpness depth",
+      leftLabel: "Background melts",
+      rightLabel: "Near-to-far sharp",
       values: ["f/1.8", "f/2.8", "f/4", "f/5.6", "f/8", "f/11", "f/16", "f/22"],
     },
     scaleNote:
-      "Small f-number = wide opening = more light + blurrier background. Big f-number = narrow opening = less light + sharper scene. Each full stop (f/2.8 → f/4 → f/5.6) halves the light.",
+      "Lower f = wider hole. Each full stop (f/2.8→f/4→f/5.6) halves light. Kit 18–45: use the lowest f it allows for blur; zoom longer + stand closer helps.",
     useCases: [
       {
         title: "Portraits / people",
         range: "f/1.8–f/4",
-        note: "Blurs a busy background so the subject pops. Stand close, background far away.",
+        note: "Subject pops; busy walls disappear. Closest eye must be sharp.",
       },
       {
         title: "Bokeh / night lights",
         range: "f/1.8–f/2.8",
-        note: "Turns city lights and fairy lights into soft glowing circles. Great in low light.",
+        note: "Lights become soft discs. Subject near, lights far.",
       },
       {
         title: "Landscapes / cityscapes",
         range: "f/8–f/11",
-        note: "Sharp from railing to horizon. Best lens sharpness — use on a 20th-floor view.",
+        note: "Railing-to-horizon sharpness. Best optical zone on most lenses.",
       },
       {
-        title: "Long exposure in bright light",
+        title: "Long exposure (day)",
         range: "f/16–f/22",
-        note: "Narrow opening lets you use slower shutter speeds in daylight (still needs ND filter).",
+        note: "Cuts light so shutter can go long — still usually needs ND outdoors.",
       },
     ],
     r50: [
-      "Mode M: press the UP key to switch the dial to aperture, then turn the dial.",
-      "Mode Av: just turn the dial.",
-      "If the screen shows F00, no lens is detected — mount the lens (extend the kit zoom ring).",
+      "Av: turn the dial — that’s aperture.",
+      "M: press UP on the pad to switch the dial onto aperture, then turn.",
+      "Screen shows F00 → lens not detected. Mount/extend the kit zoom.",
     ],
+    relatedScenes: ["portrait", "day-skyline", "bokeh-lights", "silky"],
   },
   {
     slug: "shutter",
     order: 2,
-    title: "Shutter speed",
-    subtitle: "Freeze motion · or blur it",
-    summary: "Controls motion: freeze it or blur it.",
+    title: "Shutter",
+    short: "time",
+    summary: "How long the sensor sees light — freeze or streak motion.",
+    setThis: [
+      { label: "Action", value: "1/500–1/2000" },
+      { label: "People walking", value: "1/125–1/250" },
+      { label: "Panning", value: "1/25–1/60" },
+      { label: "Silky / night", value: '1"–30" + tripod' },
+    ],
     scale: {
-      label: "Shutter scale",
-      leftLabel: "Freezes motion",
-      rightLabel: "Blurs motion (needs tripod)",
+      label: "Shutter → motion",
+      leftLabel: "Freezes",
+      rightLabel: "Blurs (tripod)",
       values: ["1/2000", "1/500", "1/125", "1/30", "1/4", '1"', '10"', "BULB"],
     },
     scaleNote:
-      "Handheld rule: shutter at least 1 / focal length (18mm lens ≈ 1/30s or faster). Slower than that, use a tripod. The \" mark means seconds (5\" = 5 seconds).",
+      'Handheld floor ≈ 1/focal length (18mm ≈ 1/30). " means seconds (5" = 5s). Stabilization helps still subjects, not running kids.',
     useCases: [
       {
         title: "Sports / kids / birds",
         range: "1/500–1/2000",
-        note: "Freezes fast action. Use Tv mode and raise ISO if the shot gets dark.",
+        note: "Tv mode. Raise ISO if the frame goes dark.",
       },
       {
         title: "Everyday people / street",
         range: "1/125–1/250",
-        note: "Safe handheld speed. Freezes walking and normal movement.",
+        note: "Safe handheld. Freezes normal walking.",
       },
       {
-        title: "Panning a moving subject",
+        title: "Panning",
         range: "1/25–1/60",
-        note: "Follow the subject smoothly. Subject stays sharp, background streaks.",
+        note: "Track with your body. Subject relatively sharp, background streaks.",
       },
       {
-        title: "Silky water / light trails",
+        title: "Silky water / trails",
         range: '1"–10"',
-        note: "Tripod + 2s self-timer. Smooths water, clouds, and car lights.",
+        note: "Tripod + 2s timer. Daylight needs ND or it blows white.",
       },
       {
-        title: "Night city from balcony",
+        title: "Night balcony city",
         range: '2"–30"',
-        note: "Tripod, f/8–f/11, ISO 100. Adjust shutter until the exposure scale reads 0.",
+        note: "M, f/8–f/11, ISO 100. Adjust shutter until ± scale ≈ 0.",
       },
       {
-        title: "Still object, moving background",
+        title: "Still object, moving crowd",
         range: '1"–5"',
-        note: "Object stays sharp; crowds or traffic blur. Daytime: add a 6–10 stop ND filter.",
+        note: "Object sharp, people ghost. ND in daylight.",
       },
     ],
     r50: [
-      "Mode M: turn the dial behind the shutter button.",
-      'Past 30s: keep turning left to BULB.',
-      "Self-timer: RIGHT key on the pad.",
+      "M / Tv: rear dial = shutter speed.",
+      "Past 30s: keep turning left → BULB.",
+      "Self-timer: RIGHT on the pad (use 2s on tripod).",
     ],
+    relatedScenes: ["action", "street", "pan", "night-skyline", "silky", "ghost-crowd"],
   },
   {
     slug: "iso",
     order: 3,
     title: "ISO",
-    subtitle: "Sensitivity · and noise",
-    summary: "How sensitive the sensor is to light — and how much noise you get.",
+    short: "gain",
+    summary: "Sensor sensitivity. Higher = brighter file + more noise.",
+    setThis: [
+      { label: "Day / tripod", value: "100" },
+      { label: "Shade / window", value: "200–400" },
+      { label: "Indoor handheld", value: "800–1600" },
+      { label: "Dark handheld", value: "3200–6400" },
+    ],
     scale: {
-      label: "ISO scale",
-      leftLabel: "Clean · needs lots of light",
-      rightLabel: "Noisy · works in the dark",
+      label: "ISO → clean vs noisy",
+      leftLabel: "Clean",
+      rightLabel: "Noisy but usable",
       values: ["100", "200", "400", "800", "1600", "3200", "6400", "12800"],
     },
     scaleNote:
-      "Stay at ISO 100 unless you cannot get the shutter or aperture you need. Noise is less ugly than a blurry face.",
+      "Home base: ISO 100. Only raise it to protect shutter or aperture. A sharp noisy frame beats a clean blurry one.",
     useCases: [
       {
         title: "Bright daylight / tripod",
         range: "ISO 100",
-        note: "Cleanest image. Default for landscapes, cityscapes, and all long exposures.",
+        note: "Cleanest files. Always for long exposures.",
       },
       {
         title: "Overcast / shade / bright indoors",
         range: "ISO 200–400",
-        note: "Still very clean. Good for portraits near a window.",
+        note: "Still clean. Portraits by a window.",
       },
       {
         title: "Indoor / dusk handheld",
         range: "ISO 800–1600",
-        note: "Lets you keep a fast shutter without a tripod. Some noise appears.",
+        note: "Keeps shutter fast enough without a tripod.",
       },
       {
-        title: "Dark scenes handheld",
+        title: "Dark handheld",
         range: "ISO 3200–6400",
-        note: "Night handheld only. Prefer a tripod + ISO 100 instead when you can.",
+        note: "Last resort. Prefer tripod + ISO 100 when you can.",
       },
     ],
     callout: {
-      title: "Why your photo came out white",
+      title: "Why the frame went white",
       body: [
-        '5" at f/11 and ISO 1600 in a lit room is about 9 stops too bright.',
-        '5" at f/11 and ISO 100 in daylight is still about 10 stops too bright.',
-        "Fix: daylight ≈ 1/125–1/250 at f/8–f/11, ISO 100. Long exposure in daylight needs a 10-stop ND.",
+        '5" · f/11 · ISO 1600 in a lit room ≈ 9 stops too bright.',
+        '5" · f/11 · ISO 100 in daylight ≈ 10 stops too bright.',
+        "Daylight baseline: ~1/125–1/250 · f/8–f/11 · ISO 100. Long daylight exposure needs ~10-stop ND.",
       ],
     },
     r50: [
-      "Press the ISO button on top, then turn the dial.",
-      "Rule: stay at ISO 100 unless shutter or aperture forces you higher.",
+      "Top ISO button → turn dial.",
+      "Rule: stay at 100 until shutter or aperture forces you up.",
     ],
+    relatedScenes: ["day-skyline", "indoor", "night-skyline"],
   },
   {
     slug: "exposure",
     order: 4,
-    title: "Exposure check",
-    subtitle: "Triangle · scale · histogram",
-    summary: "Balance aperture, shutter, and ISO — then verify with the scale and histogram.",
+    title: "Exposure",
+    short: "balance",
+    summary: "Keep the ± scale near 0, then check the histogram.",
+    setThis: [
+      { label: "Target", value: "scale ≈ 0" },
+      { label: "Too bright (+)", value: "faster / higher f / lower ISO" },
+      { label: "Too dark (−)", value: "slower / lower f / higher ISO" },
+      { label: "Snow gray", value: "+1 to +2 comp" },
+    ],
     scale: {
-      label: "Exposure scale (−3 … 0 … +3)",
-      leftLabel: "Too dark (−)",
-      rightLabel: "Too bright (+)",
+      label: "Exposure scale on screen",
+      leftLabel: "Underexposed",
+      rightLabel: "Overexposed",
       values: ["−3", "−2", "−1", "0", "+1", "+2", "+3"],
     },
     scaleNote:
-      "Marker right (+): faster shutter, smaller aperture (higher f), lower ISO, or ND. Marker left (−): slower shutter, wider aperture (lower f), or higher ISO.",
+      "Triangle: change one side, balance with another for the same brightness but a different look. Histogram: INFO in playback.",
     useCases: [
       {
-        title: "Histogram — too dark",
-        range: "Clipped left",
-        note: "Shadow detail is gone. Slow the shutter, open aperture, or raise ISO.",
+        title: "Histogram clipped left",
+        range: "Too dark",
+        note: "Shadow detail gone. Slow shutter, open aperture, or raise ISO.",
       },
       {
-        title: "Histogram — good",
-        range: "Mountain in the middle",
-        note: "Tones are distributed without slamming either edge.",
+        title: "Histogram centered",
+        range: "Usable",
+        note: "Mountain in the middle — good starting point.",
       },
       {
-        title: "Histogram — too bright",
-        range: "Clipped right",
-        note: "Highlights are blown. Speed up shutter, stop down, lower ISO, or add ND.",
+        title: "Histogram clipped right",
+        range: "Too bright",
+        note: "Highlights gone. Speed shutter, stop down, lower ISO, or ND.",
       },
     ],
-    recipes: [
-      {
-        title: "Daytime skyline",
-        settings: "Av · f/8 · ISO 100 · exposure comp as needed",
-      },
-      {
-        title: "Night skyline",
-        settings: 'M · tripod · f/8–f/11 · ISO 100 · 2–30s · 2s timer · RAW',
-      },
-      {
-        title: "Portrait",
-        settings: "Av · f/1.8–f/4 · ISO 100–400",
-      },
-      {
-        title: "Action",
-        settings: "Tv · 1/500+ · ISO 400+",
-      },
-      {
-        title: "Still object, moving crowd",
-        settings: 'M · tripod · f/11 · ISO 100 · 1–5s (ND in daylight)',
-      },
-    ],
-    checklist: [
-      "Tripod",
-      "2s self-timer",
-      "RAW",
-      "Long exp. noise reduction = Auto",
-      "Focus, then switch to MF",
-      "ISO 100",
-    ],
+    callout: {
+      title: "Long exposure checklist",
+      body: [
+        "Tripod · 2s timer · RAW · ISO 100 · noise reduction Auto · focus then MF · scale ≈ 0.",
+      ],
+    },
     r50: [
-      "Exposure scale sits at the bottom of your screen in M / Av / Tv.",
-      "Histogram: press INFO in playback until the gray graph appears.",
-      "Change one triangle side, balance with another — same brightness, different look.",
+      "± scale lives at the bottom of the live view in M / Av / Tv.",
+      "Playback → INFO until the gray histogram graph shows.",
+      "Av/Tv: use exposure compensation when snow, stage lights, or backlit faces fool the meter.",
     ],
+    relatedScenes: ["day-skyline", "night-skyline", "ghost-crowd", "silky"],
   },
 ];
 
