@@ -24,8 +24,7 @@
 }
 
 body {
-  background:
-    linear-gradient(180deg, #dfe8f1 0%, var(--shell) 28%, #edf2f7 100%);
+  background: linear-gradient(180deg, #dfe8f1 0%, var(--shell) 28%, #edf2f7 100%);
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
 }
@@ -48,4 +47,16 @@ body {
   background: #fff;
   border: 1px solid var(--line);
   padding: 0.35rem 0.55rem;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .panel,
+  .setting-chip {
+    border-color: #999;
+  }
 }
