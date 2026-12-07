@@ -92,7 +92,7 @@ export const cards: PhotoCard[] = [
       "M: press UP on the pad to switch the dial onto aperture, then turn.",
       "Screen shows F00 → lens not detected. Mount/extend the kit zoom.",
     ],
-    relatedScenes: ["portrait", "day-skyline", "bokeh-lights", "silky"],
+    relatedScenes: ["portrait", "baby-window", "dog-trail", "day-skyline", "bokeh-lights"],
     example: {
       id: "card-aperture",
       caption: "Wide open melts the background · stopped down keeps the scene sharp",
@@ -156,7 +156,7 @@ export const cards: PhotoCard[] = [
       "Past 30s: keep turning left → BULB.",
       "Self-timer: RIGHT on the pad (use 2s on tripod).",
     ],
-    relatedScenes: ["action", "street", "pan", "night-skyline", "silky", "ghost-crowd"],
+    relatedScenes: ["action", "baby-park", "dog-run", "street", "pan", "night-skyline"],
     example: {
       id: "card-shutter",
       caption: "Fast shutter freezes · slow shutter streaks motion",

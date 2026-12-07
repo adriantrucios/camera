@@ -16,6 +16,11 @@ Drop real shots here using the same IDs as the illustrations:
 - `card-shutter.jpg`
 - `card-iso.jpg`
 - `card-exposure.jpg`
+- `baby-window.jpg`
+- `baby-park.jpg`
+- `dog-run.jpg`
+- `dog-trail.jpg`
+- `york-park.jpg`
 
 Then register each file in `src/content/examples.ts` under `photoOverrides`:
 

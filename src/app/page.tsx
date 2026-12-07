@@ -18,6 +18,7 @@ export default function Home() {
         <p className="font-mono text-xs text-[var(--muted)]">
           {fieldMeta.camera} · {fieldMeta.kit}
         </p>
+        <p className="mt-1 text-sm text-[var(--muted)]">{fieldMeta.location}</p>
         <h1 className="font-display mt-2 text-5xl font-semibold uppercase leading-none tracking-tight text-[var(--ink)] sm:text-7xl">
           Field sheet
         </h1>

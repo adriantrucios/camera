@@ -27,6 +27,7 @@ export type ControlTip = {
 export const fieldMeta = {
   camera: "Canon EOS R50",
   kit: "RF-S 18-45mm (or any RF lens)",
+  location: "York, Ontario · parks, babies, dogs, and everyday light",
   rule: "Pick a scene → set Mode → dial the three numbers → check the ±0 scale.",
 };
 
@@ -189,6 +190,91 @@ export const fieldRecipes: FieldRecipe[] = [
       id: "bokeh-lights",
       caption: "Widest f · subject near · lights far",
       alt: "Foreground subject with round creamy bokeh from distant night lights",
+    },
+  },
+  {
+    id: "baby-window",
+    scene: "Baby by a window (home)",
+    mode: "Av",
+    aperture: "widest",
+    shutter: "≥ 1/200",
+    iso: "400–1600",
+    focus: "AF-S or eye AF · nearest eye",
+    notes:
+      "Babies move in tiny bursts. Sit them in open shade by a window (not harsh noon sun). Watch shutter — if it drops under 1/200, raise ISO.",
+    r50: "Av + widest f. ISO button until shutter is safe. Single point / eye AF on the near eye.",
+    example: {
+      id: "baby-window",
+      caption: "Widest f · ≥1/200 · eye focus · window light",
+      alt: "Baby near a bright window with soft light and a gently blurred background",
+    },
+  },
+  {
+    id: "baby-park",
+    scene: "Baby / toddler in a York park",
+    mode: "Tv",
+    aperture: "camera sets",
+    shutter: "1/500–1/1000",
+    iso: "400–1600",
+    focus: "AF-C · track the face",
+    notes:
+      "Grass, playgrounds, and blankets in York Region parks. Crawl / toddle = treat like action. Overcast park days are softer and kinder than hard sun.",
+    r50: "Tv → 1/500 (start). AF Servo / continuous. Burst if they keep moving.",
+    example: {
+      id: "baby-park",
+      caption: "Tv · 1/500+ · AF-C · park grass",
+      alt: "Toddler crawling on grass in a suburban Ontario park",
+    },
+  },
+  {
+    id: "dog-run",
+    scene: "Dog running (off-leash field)",
+    mode: "Tv",
+    aperture: "camera sets",
+    shutter: "1/1000–1/2000",
+    iso: "400–3200",
+    focus: "AF-C · track the chest or eyes",
+    notes:
+      "Dogs change direction without warning. Prefocus on the path they’ll run. Expect a high miss rate — keep shooting.",
+    r50: "Tv → 1/1000+. AF continuous. Raise ISO rather than slowing the shutter.",
+    example: {
+      id: "dog-run",
+      caption: "Tv · 1/1000+ · AF-C · freeze the stride",
+      alt: "Dog running across a grassy Ontario park field frozen mid-stride",
+    },
+  },
+  {
+    id: "dog-trail",
+    scene: "Dog on a wooded trail",
+    mode: "Av",
+    aperture: "f/2.8–f/4",
+    shutter: "≥ 1/250",
+    iso: "200–800",
+    focus: "AF-S or AF-C · eyes",
+    notes:
+      "Conservation trails around York (Boyd, Kortright, local ravines). Sit / stand portraits: blur the trees, keep the eyes sharp. Watch mottled forest light.",
+    r50: "Av · fairly wide. If shutter dips under 1/250, bump ISO.",
+    example: {
+      id: "dog-trail",
+      caption: "Av · f/2.8–f/4 · eyes sharp · trail bokeh",
+      alt: "Dog sitting on a wooded boardwalk trail with soft forest background",
+    },
+  },
+  {
+    id: "york-park",
+    scene: "York park walk / playground",
+    mode: "Av",
+    aperture: "f/5.6–f/8",
+    shutter: "camera sets (≥ 1/250 if kids)",
+    iso: "100–400",
+    focus: "AF-S on main subject · or AF-C if moving",
+    notes:
+      "Maple paths, playgrounds, and family walks across York Region. f/5.6–f/8 keeps a small group sharp. If kids sprint the equipment, switch to Tv 1/500.",
+    r50: "Av → f/8 for the whole path. ISO 100 in bright sun. Flip to Tv when motion starts.",
+    example: {
+      id: "york-park",
+      caption: "Av · f/5.6–f/8 · ISO 100–400 · park path",
+      alt: "Family walking a paved path through a leafy municipal park in York Region Ontario",
     },
   },
 ];
