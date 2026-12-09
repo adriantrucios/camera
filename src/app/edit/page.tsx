@@ -9,6 +9,7 @@ import {
   editRescues,
   editSoftware,
   exportRules,
+  getFieldRecipe,
   yorkEditPacks,
 } from "@/content/editing";
 
@@ -51,7 +52,7 @@ export default function EditPage() {
                   {app.name}
                 </h3>
                 <span className="font-mono text-xs text-[var(--steel)]">
-                  {app.openSource ? "Open source" : app.cost}
+                  {app.openSource ? "Open source" : "Proprietary"}
                 </span>
               </div>
               <p className="mt-1 text-xs text-[var(--muted)]">
@@ -108,6 +109,9 @@ export default function EditPage() {
                   </h3>
                   <p className="mt-1 text-sm text-[var(--muted)]">{recipe.summary}</p>
                   <p className="mt-1 text-xs text-[var(--steel)]">{recipe.tools}</p>
+                  <p className="mt-1 text-xs text-[var(--muted)]">
+                    For: {recipe.sceneIds.map((id) => getFieldRecipe(id)?.scene ?? id).join(" · ")}
+                  </p>
                 </div>
                 <div className="grid gap-2 text-sm sm:grid-cols-2">
                   <p>

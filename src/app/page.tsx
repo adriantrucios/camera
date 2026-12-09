@@ -144,6 +144,12 @@ export default function Home() {
                 </div>
                 <p className="text-sm leading-6 text-[var(--muted)]">{recipe.notes}</p>
                 <p className="text-xs leading-5 text-[var(--steel)]">{recipe.r50}</p>
+                <Link
+                  href={`/edit?scene=${recipe.id}`}
+                  className="inline-block text-xs text-[var(--steel)] underline-offset-2 hover:underline"
+                >
+                  Edit this scene
+                </Link>
               </div>
             </article>
           ))}

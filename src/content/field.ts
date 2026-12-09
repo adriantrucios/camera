@@ -31,7 +31,7 @@ export const fieldMeta = {
   rule: "Pick a scene → set Mode → dial the three numbers → check the ±0 scale.",
 };
 
-export const fieldRecipes: FieldRecipe[] = [
+export const fieldRecipes = [
   {
     id: "day-skyline",
     scene: "Daytime skyline / landscape",
@@ -277,7 +277,14 @@ export const fieldRecipes: FieldRecipe[] = [
       alt: "Family walking a paved path through a leafy municipal park in York Region Ontario",
     },
   },
-];
+] as const satisfies readonly FieldRecipe[];
+
+/** Union of every field scene id, so content that points at a scene fails to compile on a typo. */
+export type FieldSceneId = (typeof fieldRecipes)[number]["id"];
+
+export function isFieldSceneId(id: string): id is FieldSceneId {
+  return fieldRecipes.some((recipe) => recipe.id === id);
+}
 
 export const troubleTable: TroubleRow[] = [
   {

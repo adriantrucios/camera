@@ -1,52 +1,17 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
-import { fieldRecipes } from "@/content/field";
-
-const STORAGE_KEY = "camera.favoriteScene";
-const CHANGE_EVENT = "camera:favorite-scene-change";
-
-function subscribe(onStoreChange: () => void) {
-  window.addEventListener("storage", onStoreChange);
-  window.addEventListener(CHANGE_EVENT, onStoreChange);
-  return () => {
-    window.removeEventListener("storage", onStoreChange);
-    window.removeEventListener(CHANGE_EVENT, onStoreChange);
-  };
-}
-
-function getSnapshot(): string | null {
-  try {
-    return localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function getServerSnapshot(): string | null {
-  return null;
-}
-
-function saveScene(id: string) {
-  try {
-    localStorage.setItem(STORAGE_KEY, id);
-  } catch {
-    // Storage unavailable (private mode, quota); the selection just won't persist.
-  }
-  window.dispatchEvent(new Event(CHANGE_EVENT));
-}
+import Link from "next/link";
+import { useMemo } from "react";
+import { fieldRecipes, isFieldSceneId } from "@/content/field";
+import { saveFavoriteScene, useFavoriteScene } from "@/lib/favorite-scene";
 
 export function FavoriteScenePicker() {
-  const saved = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const sceneId =
-    saved && fieldRecipes.some((r) => r.id === saved) ? saved : (fieldRecipes[0]?.id ?? "");
+  const sceneId = useFavoriteScene();
 
   const recipe = useMemo(
     () => fieldRecipes.find((item) => item.id === sceneId) ?? fieldRecipes[0],
     [sceneId],
   );
-
-  if (!recipe) return null;
 
   return (
     <section className="panel p-4">
@@ -61,8 +26,11 @@ export function FavoriteScenePicker() {
           Pick scene
           <select
             value={sceneId}
-            onChange={(e) => saveScene(e.target.value)}
-            className="ml-2 border border-[var(--line)] bg-white px-2 py-1 text-sm text-[var(--ink)]"
+            onChange={(e) => {
+              const next = e.target.value;
+              if (isFieldSceneId(next)) saveFavoriteScene(next);
+            }}
+            className="ml-2 border border-[var(--line)] bg-[var(--paper)] px-2 py-1 text-sm text-[var(--ink)]"
           >
             {fieldRecipes.map((item) => (
               <option key={item.id} value={item.id}>
@@ -81,6 +49,12 @@ export function FavoriteScenePicker() {
       </div>
       <p className="mt-3 text-sm text-[var(--muted)]">{recipe.notes}</p>
       <p className="mt-1 text-xs text-[var(--steel)]">{recipe.r50}</p>
+      <Link
+        href={`/edit?scene=${recipe.id}`}
+        className="mt-3 inline-block text-sm text-[var(--steel)] underline-offset-2 hover:underline"
+      >
+        Edit this scene
+      </Link>
     </section>
   );
 }

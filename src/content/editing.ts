@@ -1,5 +1,5 @@
 import type { ExampleAsset } from "./examples";
-import { fieldRecipes } from "./field";
+import { fieldRecipes, type FieldRecipe, type FieldSceneId } from "./field";
 
 export type EditSlider = {
   name: string;
@@ -9,7 +9,8 @@ export type EditSlider = {
 export type EditRecipe = {
   id: string;
   title: string;
-  sceneId: string;
+  /** Field scenes this recipe fits. A scene may list several; pick by the light. */
+  sceneIds: FieldSceneId[];
   summary: string;
   tools: string;
   before: string;
@@ -51,7 +52,7 @@ export type ExportRule = {
 };
 
 export type SceneEditFlow = {
-  sceneId: string;
+  sceneId: FieldSceneId;
   checklist: string[];
 };
 
@@ -70,7 +71,7 @@ export const editRecipes: EditRecipe[] = [
   {
     id: "edit-baby-window",
     title: "Baby window light",
-    sceneId: "baby-window",
+    sceneIds: ["baby-window"],
     summary: "Keep skin soft, recover the bright window a little, avoid plastic faces.",
     tools: "Android Lightroom / Snapseed · darktable / RawTherapee · Canon DPP",
     before: "Face a touch dark; window bright; cool cast possible.",
@@ -102,7 +103,7 @@ export const editRecipes: EditRecipe[] = [
   {
     id: "edit-dog-park",
     title: "Dog park action",
-    sceneId: "dog-run",
+    sceneIds: ["dog-run"],
     summary: "Keep fur detail, freeze feel, and don’t over-denoise into plastic coats.",
     tools: "Android Lightroom / Snapseed · darktable / RawTherapee · Canon DPP",
     before: "Slight underexposure, busy grass, ISO grit on dark fur.",
@@ -134,7 +135,7 @@ export const editRecipes: EditRecipe[] = [
   {
     id: "edit-york-winter",
     title: "York winter snow",
-    sceneId: "york-park",
+    sceneIds: ["york-park"],
     summary: "Snow stays white, faces stay warm enough, blues don’t go dead.",
     tools: "Android Lightroom / Snapseed · darktable / RawTherapee · Canon DPP",
     before: "Gray snow, cool faces, flat overcast sky.",
@@ -166,7 +167,7 @@ export const editRecipes: EditRecipe[] = [
   {
     id: "edit-golden-hour",
     title: "Golden hour park",
-    sceneId: "dog-trail",
+    sceneIds: ["dog-trail", "york-park"],
     summary: "Keep the warm glow without turning skin into apricot puree.",
     tools: "Android Lightroom / Snapseed · darktable / RawTherapee · Canon DPP",
     before: "Nice light, maybe slight underexposure on faces, sky a bit hot.",
@@ -198,7 +199,7 @@ export const editRecipes: EditRecipe[] = [
   {
     id: "edit-birthday",
     title: "Birthday candles",
-    sceneId: "indoor",
+    sceneIds: ["indoor"],
     summary: "Protect flame highlights, keep faces readable, keep the mood warm.",
     tools: "Android Lightroom / Snapseed · darktable / RawTherapee · Canon DPP",
     before: "Faces dark or flames blown; mixed tungsten/phone light.",
@@ -225,6 +226,102 @@ export const editRecipes: EditRecipe[] = [
       id: "indoor",
       caption: "Edit: faces up, flames protected",
       alt: "Indoor birthday low-light scene",
+    },
+  },
+  {
+    id: "edit-baby-park",
+    title: "Baby in the park",
+    sceneIds: ["baby-park"],
+    summary: "Overcast or open shade: lift gently, keep skin soft, calm the playground colours.",
+    tools: "Android Lightroom / Snapseed · darktable / RawTherapee · Canon DPP",
+    before: "Flat gray light, slightly cool skin, busy coloured play equipment.",
+    after: "Soft open face, natural warmth, background colours quieter than the baby.",
+    phone: [
+      { name: "Exposure", move: "+0.2 to +0.4" },
+      { name: "Highlights", move: "−10 to −20 if the sky is in frame" },
+      { name: "Shadows", move: "+10 to +20" },
+      { name: "Warmth", move: "+4 to +10" },
+      { name: "Brilliance / Clarity", move: "0 on skin — never positive on a baby" },
+      { name: "Saturation", move: "−5 to −10 if play equipment screams" },
+    ],
+    desktop: [
+      { name: "Exposure", move: "+0.2 to +0.35" },
+      { name: "Highlights", move: "−15 to −25" },
+      { name: "Shadows", move: "+15 to +20" },
+      { name: "Temp / WB", move: "+3 to +8 warmer" },
+      { name: "Texture / local contrast", move: "−10 on face (mask), 0 elsewhere" },
+      { name: "Vibrance", move: "+5 · pull Saturation −5 if backgrounds shout" },
+      { name: "Noise Reduction", move: "light if ISO went past 1600" },
+    ],
+    tip: "Overcast is a free softbox. Add warmth, not contrast — crunchy edits age baby photos fast.",
+    example: {
+      id: "baby-park",
+      caption: "Edit: gentle lift, warm skin, quiet background",
+      alt: "Baby or toddler in a park in soft overcast light",
+    },
+  },
+  {
+    id: "edit-portrait",
+    title: "Everyday portrait",
+    sceneIds: ["portrait"],
+    summary: "Eyes first, skin second, background last — a small, repeatable polish.",
+    tools: "Android Lightroom / Snapseed · darktable / RawTherapee · Canon DPP",
+    before: "Good focus, slightly flat light, maybe a distracting bright patch behind the head.",
+    after: "Clear eyes, believable skin, background a half-step darker than the face.",
+    phone: [
+      { name: "Exposure", move: "+0.1 to +0.3 for the face" },
+      { name: "Highlights", move: "−10 to −25" },
+      { name: "Shadows", move: "+10 to +20" },
+      { name: "Warmth", move: "0 to +6" },
+      { name: "Brilliance / Clarity", move: "−5 to −10 on skin" },
+      { name: "Vignette", move: "light, if the background is busy" },
+    ],
+    desktop: [
+      { name: "Exposure", move: "+0.1 to +0.25" },
+      { name: "Highlights", move: "−15 to −30" },
+      { name: "Shadows", move: "+10 to +20" },
+      { name: "Temp / WB", move: "0 to +5" },
+      { name: "Texture / local contrast", move: "−10 to −15 on skin mask; +10 on eyes mask" },
+      { name: "Sharpening", move: "moderate · eyes and hair, not cheeks" },
+      { name: "Face / local exposure", move: "−0.2 on the background if it competes" },
+    ],
+    tip: "If you touch Clarity globally, you will see it on the skin first. Mask it or leave it.",
+    example: {
+      id: "portrait",
+      caption: "Edit: eyes crisp, skin soft, background stepped back",
+      alt: "Head-and-shoulders portrait with a soft background",
+    },
+  },
+  {
+    id: "edit-action",
+    title: "Running kids / sports",
+    sceneIds: ["action"],
+    summary: "Make the frozen moment pop without plastic grass or halos.",
+    tools: "Android Lightroom / Snapseed · darktable / RawTherapee · Canon DPP",
+    before: "Fast shutter left it a touch dark; high ISO grain; busy background.",
+    after: "Subject bright and crisp, background calm, grain present but fine.",
+    phone: [
+      { name: "Exposure", move: "+0.2 to +0.4" },
+      { name: "Contrast", move: "+5 to +12" },
+      { name: "Shadows", move: "+10 to +15" },
+      { name: "Definition / Clarity", move: "+5 to +10 on the subject only" },
+      { name: "Vibrance", move: "+5" },
+      { name: "Noise reduction", move: "light — stop before jerseys go waxy" },
+    ],
+    desktop: [
+      { name: "Exposure", move: "+0.2 to +0.35" },
+      { name: "Contrast", move: "+8 to +12" },
+      { name: "Shadows", move: "+10 to +20" },
+      { name: "Texture / local contrast", move: "+10 to +15 on subject mask" },
+      { name: "Dehaze / haze", move: "0 to +5 on gray days" },
+      { name: "Noise Reduction", move: "light–medium luminance" },
+      { name: "Sharpening", move: "moderate · masking high so grass stays quiet" },
+    ],
+    tip: "Crop for the direction of motion before you polish — the crop decides the photo.",
+    example: {
+      id: "action",
+      caption: "Edit: subject pop, calm background, fine grain",
+      alt: "Child or athlete running across a field, frozen mid-stride",
     },
   },
 ];
@@ -408,7 +505,7 @@ export const sceneEditFlows: SceneEditFlow[] = [
     sceneId: "baby-park",
     checklist: [
       "Prefer overcast frames with soft contrast",
-      "Borrow dog-park Clarity sparingly; baby skin stays soft",
+      "Run the baby-park recipe; keep Clarity and Texture off skin",
       "Crop out playground chaos behind the head",
       "Export WhatsApp + feed crop",
     ],
@@ -417,7 +514,7 @@ export const sceneEditFlows: SceneEditFlow[] = [
     sceneId: "portrait",
     checklist: [
       "Confirm nearest eye is sharp before editing mood",
-      "Gentle Highlights/Shadows; warmth only if needed",
+      "Run the everyday-portrait recipe; warmth only if needed",
       "Clean background distractions with a light crop first",
       "Export print candidate at full res",
     ],
@@ -426,7 +523,7 @@ export const sceneEditFlows: SceneEditFlow[] = [
     sceneId: "action",
     checklist: [
       "Cull motion first — blur rarely edits into sharp",
-      "Light Clarity on subject; calm background saturation",
+      "Run the action recipe; Clarity on the subject only",
       "Crop for stride direction",
       "Screen sharpen after resize only",
     ],
@@ -490,11 +587,11 @@ export const yorkEditPacks: YorkEditPack[] = [
       { name: "Highlights", move: "−25 to −45" },
       { name: "Shadows", move: "+20 to +35" },
       { name: "Temp", move: "match window daylight (slightly cool ok)" },
-      { name: "Turn off mixed lamps in-camera when you can", move: "edit can’t fully unmix" },
       { name: "Texture faces", move: "−10 to −25" },
       { name: "Noise Reduction", move: "20–35 if ISO climbed" },
     ],
     watchouts: [
+      "Turn off mixed lamps in-camera when you can — an edit can’t fully unmix them.",
       "If overhead tungsten stayed on, neutralize toward the window on faces.",
       "Don’t crush the window to gray — leave a little airy brightness.",
     ],
@@ -529,15 +626,16 @@ export const yorkEditPacks: YorkEditPack[] = [
   },
 ];
 
-export function getEditRecipeForScene(sceneId: string): EditRecipe | undefined {
-  return editRecipes.find((r) => r.sceneId === sceneId);
+/** All recipes that fit a scene; more than one means "pick by the light you had". */
+export function getEditRecipesForScene(sceneId: FieldSceneId): EditRecipe[] {
+  return editRecipes.filter((r) => r.sceneIds.includes(sceneId));
 }
 
-export function getSceneFlow(sceneId: string): SceneEditFlow | undefined {
+export function getSceneFlow(sceneId: FieldSceneId): SceneEditFlow | undefined {
   return sceneEditFlows.find((f) => f.sceneId === sceneId);
 }
 
-export function getFieldRecipe(sceneId: string) {
+export function getFieldRecipe(sceneId: FieldSceneId): FieldRecipe | undefined {
   return fieldRecipes.find((r) => r.id === sceneId);
 }
 
@@ -645,6 +743,54 @@ export const desktopControlMap = [
     darktable: "Denoise (profiled)",
     rawTherapee: "Noise Reduction",
     dpp: "NR / Reduce noise",
+  },
+  {
+    recipeName: "Whites",
+    darktable: "Tone Equalizer (whites band) or Sigmoid / Filmic white point",
+    rawTherapee: "Exposure → Highlight compression (less = brighter whites)",
+    dpp: "Highlight / top of the tone curve",
+  },
+  {
+    recipeName: "Contrast",
+    darktable: "Sigmoid / Filmic contrast or Color Balance RGB → contrast",
+    rawTherapee: "Exposure → Contrast",
+    dpp: "Contrast",
+  },
+  {
+    recipeName: "Tint",
+    darktable: "White Balance → tint (or Color Calibration hue)",
+    rawTherapee: "White Balance → Tint",
+    dpp: "White balance fine-tune (green / magenta)",
+  },
+  {
+    recipeName: "Vibrance",
+    darktable: "Color Balance RGB → vibrance",
+    rawTherapee: "Color → Vibrance",
+    dpp: "Color saturation (use half as much)",
+  },
+  {
+    recipeName: "Dehaze / haze",
+    darktable: "Haze Removal",
+    rawTherapee: "Detail → Haze Removal",
+    dpp: "No direct control — a small Contrast bump",
+  },
+  {
+    recipeName: "Sharpening",
+    darktable: "Sharpen, or Diffuse or Sharpen",
+    rawTherapee: "Detail → Sharpening (Unsharp Mask)",
+    dpp: "Sharpness / Unsharp mask",
+  },
+  {
+    recipeName: "Orange / skin luminance",
+    darktable: "Color Zones → lightness by hue",
+    rawTherapee: "Color → HSV Equalizer (V by hue)",
+    dpp: "Not available — use Brightness gently",
+  },
+  {
+    recipeName: "Face / local exposure",
+    darktable: "Exposure with a drawn or parametric mask",
+    rawTherapee: "Local Adjustments → spot exposure",
+    dpp: "Not available — global only",
   },
 ];
 
