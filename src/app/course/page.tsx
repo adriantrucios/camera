@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CourseProgress, LessonDoneMark } from "@/components/LessonProgress";
 import { course, getLessons } from "@/content/lessons";
 
 export const metadata: Metadata = {
@@ -22,7 +23,9 @@ export default function CoursePage() {
         For {course.audience.toLowerCase()}. Read a lesson, shoot the practice the same day, then move on.
       </p>
 
-      <ol className="mt-12 space-y-0 border-t border-[var(--line)]">
+      <CourseProgress slugs={lessons.map((lesson) => lesson.slug)} />
+
+      <ol className="mt-10 space-y-0 border-t border-[var(--line)]">
         {lessons.map((lesson) => (
           <li key={lesson.slug} className="border-b border-[var(--line)]">
             <Link
@@ -30,6 +33,7 @@ export default function CoursePage() {
               className="group flex flex-col gap-2 py-6 transition-colors sm:flex-row sm:items-baseline sm:justify-between"
             >
               <div className="flex gap-4">
+                <LessonDoneMark slug={lesson.slug} />
                 <span className="font-mono text-sm text-[var(--muted)]">
                   {String(lesson.order).padStart(2, "0")}
                 </span>

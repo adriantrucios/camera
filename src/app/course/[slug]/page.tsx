@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonNav } from "@/components/LessonNav";
+import { LessonDoneToggle } from "@/components/LessonProgress";
 import { getAdjacentLessons, getLesson, getLessons } from "@/content/lessons";
 
 type LessonPageProps = {
@@ -131,6 +132,11 @@ export default async function LessonPage({ params }: LessonPageProps) {
             {lesson.practice.successLooksLike}
           </p>
         </section>
+      </div>
+
+      <div className="mt-10 flex flex-wrap items-center gap-3">
+        <LessonDoneToggle slug={lesson.slug} />
+        <span className="text-sm text-[var(--muted)]">Progress is saved on this device.</span>
       </div>
 
       <LessonNav previous={previous} next={next} />
