@@ -35,7 +35,7 @@ export function PhotoCardView({ card }: PhotoCardViewProps) {
           {card.setThis.map((item) => (
             <div
               key={item.label}
-              className="flex items-center justify-between gap-3 border border-[var(--line)] bg-white px-3 py-3"
+              className="flex items-center justify-between gap-3 border border-[var(--line)] bg-[var(--paper)] px-3 py-3"
             >
               <span className="text-sm text-[var(--muted)]">{item.label}</span>
               <span className="setting-chip">{item.value}</span>
@@ -90,7 +90,7 @@ export function PhotoCardView({ card }: PhotoCardViewProps) {
           </h2>
           <div className="mt-3 overflow-x-auto border border-[var(--line)]">
             <table className="min-w-full text-left text-sm">
-              <thead className="bg-[var(--ink)] text-[var(--panel)]">
+              <thead className="bg-[var(--inverse)] text-[var(--on-inverse)]">
                 <tr>
                   <th className="px-3 py-2 font-medium">Scene</th>
                   <th className="px-3 py-2 font-medium">Mode</th>
@@ -121,13 +121,13 @@ export function PhotoCardView({ card }: PhotoCardViewProps) {
         </section>
       ) : null}
 
-      <section className="bg-[var(--ink)] px-5 py-5 text-[var(--panel)]">
+      <section className="bg-[var(--inverse)] px-5 py-5 text-[var(--on-inverse)]">
         <h2 className="font-display text-xl font-semibold uppercase tracking-wide">
           On the R50
         </h2>
         <ul className="mt-3 space-y-2">
           {card.r50.map((tip) => (
-            <li key={tip} className="flex gap-3 text-sm leading-6 text-[var(--panel)]/90">
+            <li key={tip} className="flex gap-3 text-sm leading-6 text-[var(--on-inverse)]/90">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--accent)]" />
               <span>{tip}</span>
             </li>

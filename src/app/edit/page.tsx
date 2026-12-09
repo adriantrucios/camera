@@ -65,7 +65,7 @@ export default function EditPage() {
         </div>
         <div className="mt-4 overflow-x-auto border border-[var(--line)]">
           <table className="min-w-[48rem] w-full text-left text-sm">
-            <thead className="bg-[var(--ink)] text-[var(--panel)]">
+            <thead className="bg-[var(--inverse)] text-[var(--on-inverse)]">
               <tr>
                 <th className="px-3 py-3 font-medium">Recipe name</th>
                 <th className="px-3 py-3 font-medium">darktable</th>
@@ -198,7 +198,7 @@ export default function EditPage() {
         </div>
         <div className="mt-4 overflow-x-auto border border-[var(--line)]">
           <table className="min-w-[56rem] w-full text-left text-sm">
-            <thead className="bg-[var(--ink)] text-[var(--panel)]">
+            <thead className="bg-[var(--inverse)] text-[var(--on-inverse)]">
               <tr>
                 <th className="px-3 py-3 font-medium">Use</th>
                 <th className="px-3 py-3 font-medium">Size</th>

@@ -164,7 +164,7 @@ export default function Home() {
 
         <div className="mt-4 overflow-x-auto border border-[var(--line)]">
           <table className="min-w-[64rem] w-full text-left text-sm">
-            <thead className="bg-[var(--ink)] text-[var(--panel)]">
+            <thead className="bg-[var(--inverse)] text-[var(--on-inverse)]">
               <tr>
                 <th className="px-3 py-3 font-medium">Scene</th>
                 <th className="px-3 py-3 font-medium">Mode</th>
@@ -225,7 +225,7 @@ export default function Home() {
         <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">Long exposure checklist</h2>
         <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {longExposureChecklist.map((item) => (
-            <div key={item} className="border border-[var(--line)] bg-white px-3 py-3 text-sm text-[var(--ink)]">
+            <div key={item} className="border border-[var(--line)] bg-[var(--paper)] px-3 py-3 text-sm text-[var(--ink)]">
               {item}
             </div>
           ))}

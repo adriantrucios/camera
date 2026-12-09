@@ -113,21 +113,21 @@ export default async function LessonPage({ params }: LessonPageProps) {
           </ol>
         </section>
 
-        <section className="bg-[var(--ink)] px-6 py-7 text-[var(--panel)]">
-          <p className="text-xs font-medium text-[var(--panel)]/60">Practice</p>
+        <section className="bg-[var(--inverse)] px-6 py-7 text-[var(--on-inverse)]">
+          <p className="text-xs font-medium text-[var(--on-inverse)]/60">Practice</p>
           <h2 className="font-display mt-2 text-2xl font-semibold uppercase">
             {lesson.practice.title}
           </h2>
-          <p className="mt-3 text-base leading-7 text-[var(--panel)]/80">
+          <p className="mt-3 text-base leading-7 text-[var(--on-inverse)]/80">
             {lesson.practice.goal}
           </p>
-          <ol className="mt-5 list-decimal space-y-2 pl-5 text-base leading-7 text-[var(--panel)]/90">
+          <ol className="mt-5 list-decimal space-y-2 pl-5 text-base leading-7 text-[var(--on-inverse)]/90">
             {lesson.practice.steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
           </ol>
-          <p className="mt-5 border-t border-[var(--panel)]/20 pt-4 text-sm leading-6 text-[var(--panel)]/75">
-            <span className="font-medium text-[var(--panel)]">Done when. </span>
+          <p className="mt-5 border-t border-[var(--on-inverse)]/20 pt-4 text-sm leading-6 text-[var(--on-inverse)]/75">
+            <span className="font-medium text-[var(--on-inverse)]">Done when. </span>
             {lesson.practice.successLooksLike}
           </p>
         </section>

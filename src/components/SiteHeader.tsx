@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function SiteHeader() {
   return (
@@ -23,6 +24,7 @@ export function SiteHeader() {
           <Link href="/print" className="transition-colors hover:text-[var(--ink)]">
             Print
           </Link>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

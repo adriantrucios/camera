@@ -21,7 +21,7 @@ export default function PrintPage() {
         </h2>
         <div className="mt-3 overflow-x-auto border border-[var(--line)]">
           <table className="min-w-full text-left text-xs">
-            <thead className="bg-[var(--ink)] text-[var(--panel)]">
+            <thead className="bg-[var(--inverse)] text-[var(--on-inverse)]">
               <tr>
                 <th className="px-2 py-2">Scene</th>
                 <th className="px-2 py-2">Mode</th>
@@ -30,7 +30,7 @@ export default function PrintPage() {
                 <th className="px-2 py-2">ISO</th>
               </tr>
             </thead>
-            <tbody className="bg-white">
+            <tbody className="bg-[var(--paper)]">
               {fieldRecipes.map((r) => (
                 <tr key={r.id} className="border-t border-[var(--line)]">
                   <td className="px-2 py-2">{r.scene}</td>
@@ -100,14 +100,14 @@ export default function PrintPage() {
         </h2>
         <div className="mt-3 overflow-x-auto border border-[var(--line)]">
           <table className="min-w-full text-left text-xs">
-            <thead className="bg-[var(--ink)] text-[var(--panel)]">
+            <thead className="bg-[var(--inverse)] text-[var(--on-inverse)]">
               <tr>
                 <th className="px-2 py-2">Use</th>
                 <th className="px-2 py-2">Size</th>
                 <th className="px-2 py-2">Format</th>
               </tr>
             </thead>
-            <tbody className="bg-white">
+            <tbody className="bg-[var(--paper)]">
               {exportRules.map((rule) => (
                 <tr key={rule.id} className="border-t border-[var(--line)]">
                   <td className="px-2 py-2">{rule.use}</td>

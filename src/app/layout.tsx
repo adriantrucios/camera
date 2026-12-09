@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -30,13 +30,25 @@ export const metadata: Metadata = {
     "Canon EOS R50 field cards: dialable recipes for aperture, shutter, ISO, and exposure.",
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e8eef4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f151c" },
+  ],
+};
+
+/** Applies a saved theme choice before anything paints, so there is no light flash. */
+const themeInitScript = `(function(){try{var t=localStorage.getItem("camera.theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <SiteHeader />
         <div className="flex flex-1 flex-col">{children}</div>
       </body>

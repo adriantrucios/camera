@@ -43,7 +43,7 @@ export default function CardsPage() {
                 {card.setThis.map((item) => (
                   <div
                     key={item.label}
-                    className="border border-[var(--line)] bg-white px-3 py-2"
+                    className="border border-[var(--line)] bg-[var(--paper)] px-3 py-2"
                   >
                     <p className="text-xs text-[var(--muted)]">{item.label}</p>
                     <p className="mt-1 font-mono text-sm font-medium text-[var(--ink)]">
