@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
@@ -28,6 +29,16 @@ export const metadata: Metadata = {
   },
   description:
     "Canon EOS R50 field cards: dialable recipes for aperture, shutter, ISO, and exposure.",
+  applicationName: "Camera",
+  appleWebApp: {
+    capable: true,
+    title: "Camera",
+    statusBarStyle: "default",
+  },
+  icons: {
+    icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: "/icons/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
@@ -51,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <SiteHeader />
         <div className="flex flex-1 flex-col">{children}</div>
+        <ServiceWorkerRegistration />
       </body>
     </html>
   );
