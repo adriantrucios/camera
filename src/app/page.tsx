@@ -20,8 +20,8 @@ export default function Home() {
         </h1>
         <p className="mt-4 text-lg leading-7 text-[var(--muted)]">{fieldMeta.rule}</p>
         <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-          Drop your own R50 frames into <code className="font-mono text-[var(--ink)]">public/examples/photos/</code>,
-          register in <code className="font-mono text-[var(--ink)]">src/content/examples.ts</code>, and placeholders auto-switch.
+          Drop your own R50 frames into <code className="font-mono text-[var(--ink)]">public/examples/photos/</code>{" "}
+          named after the illustration they replace, rebuild, and the placeholders swap automatically.
         </p>
         <div className="mt-4 flex flex-wrap gap-3 text-sm">
           <Link href="/edit" className="setting-chip">Edit desk</Link>
