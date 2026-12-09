@@ -24,6 +24,7 @@ export default function Home() {
           register in <code className="font-mono text-[var(--ink)]">src/content/examples.ts</code>, and placeholders auto-switch.
         </p>
         <div className="mt-4 flex flex-wrap gap-3 text-sm">
+          <Link href="/edit" className="setting-chip">Edit desk</Link>
           <Link href="/print" className="setting-chip">Print-friendly sheet</Link>
           <Link href="/cards" className="setting-chip">All cards</Link>
           <Link href="/course" className="setting-chip">Course</Link>

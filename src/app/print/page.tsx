@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { editRecipes, exportRules, yorkEditPacks } from "@/content/editing";
 import { eventCheats, seasonPacks } from "@/content/packs";
 import { fieldMeta, fieldRecipes, longExposureChecklist } from "@/content/field";
 
@@ -74,6 +75,59 @@ export default function PrintPage() {
             <li key={item}>- {item}</li>
           ))}
         </ul>
+      </section>
+
+      <section className="mt-6">
+        <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
+          Edit recipes (short)
+        </h2>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          {editRecipes.map((recipe) => (
+            <div key={recipe.id} className="panel p-3">
+              <p className="font-medium">{recipe.title}</p>
+              <p className="text-xs text-[var(--muted)]">{recipe.summary}</p>
+              <p className="mt-2 text-xs">
+                Phone: {recipe.phone.map((s) => s.name).join(" · ")}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-6">
+        <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">
+          Export cheats
+        </h2>
+        <div className="mt-3 overflow-x-auto border border-[var(--line)]">
+          <table className="min-w-full text-left text-xs">
+            <thead className="bg-[var(--ink)] text-[var(--panel)]">
+              <tr>
+                <th className="px-2 py-2">Use</th>
+                <th className="px-2 py-2">Size</th>
+                <th className="px-2 py-2">Format</th>
+              </tr>
+            </thead>
+            <tbody className="bg-white">
+              {exportRules.map((rule) => (
+                <tr key={rule.id} className="border-t border-[var(--line)]">
+                  <td className="px-2 py-2">{rule.use}</td>
+                  <td className="px-2 py-2 font-mono">{rule.size}</td>
+                  <td className="px-2 py-2 font-mono">{rule.format}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="mt-6 panel p-3">
+        <h2 className="font-display text-xl font-semibold uppercase">York winter / indoor edits</h2>
+        {yorkEditPacks.map((pack) => (
+          <div key={pack.id} className="mt-3 border-t border-[var(--line)] pt-2">
+            <p className="font-medium">{pack.title}</p>
+            <p className="text-xs text-[var(--muted)]">{pack.summary}</p>
+          </div>
+        ))}
       </section>
     </main>
   );

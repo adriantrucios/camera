@@ -17,6 +17,9 @@ export function SiteHeader() {
           <Link href="/course" className="transition-colors hover:text-[var(--ink)]">
             Course
           </Link>
+          <Link href="/edit" className="transition-colors hover:text-[var(--ink)]">
+            Edit
+          </Link>
           <Link href="/print" className="transition-colors hover:text-[var(--ink)]">
             Print
           </Link>
