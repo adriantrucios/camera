@@ -1,23 +1,45 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { fieldRecipes } from "@/content/field";
 
 const STORAGE_KEY = "camera.favoriteScene";
+const CHANGE_EVENT = "camera:favorite-scene-change";
+
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function getSnapshot(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function getServerSnapshot(): string | null {
+  return null;
+}
+
+function saveScene(id: string) {
+  try {
+    localStorage.setItem(STORAGE_KEY, id);
+  } catch {
+    // Storage unavailable (private mode, quota); the selection just won't persist.
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
 
 export function FavoriteScenePicker() {
-  const [sceneId, setSceneId] = useState<string>(fieldRecipes[0]?.id ?? "");
-
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && fieldRecipes.some((r) => r.id === saved)) {
-      setSceneId(saved);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (sceneId) localStorage.setItem(STORAGE_KEY, sceneId);
-  }, [sceneId]);
+  const saved = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const sceneId =
+    saved && fieldRecipes.some((r) => r.id === saved) ? saved : (fieldRecipes[0]?.id ?? "");
 
   const recipe = useMemo(
     () => fieldRecipes.find((item) => item.id === sceneId) ?? fieldRecipes[0],
@@ -39,7 +61,7 @@ export function FavoriteScenePicker() {
           Pick scene
           <select
             value={sceneId}
-            onChange={(e) => setSceneId(e.target.value)}
+            onChange={(e) => saveScene(e.target.value)}
             className="ml-2 border border-[var(--line)] bg-white px-2 py-1 text-sm text-[var(--ink)]"
           >
             {fieldRecipes.map((item) => (
