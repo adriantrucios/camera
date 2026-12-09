@@ -4,11 +4,11 @@ import { resolveExample } from "@/content/examples";
 
 type ExampleMediaProps = {
   example: ExampleAsset;
-  priority?: boolean;
+  preload?: boolean;
   className?: string;
 };
 
-export function ExampleMedia({ example, priority = false, className = "" }: ExampleMediaProps) {
+export function ExampleMedia({ example, preload = false, className = "" }: ExampleMediaProps) {
   const resolved = resolveExample(example);
 
   return (
@@ -18,7 +18,7 @@ export function ExampleMedia({ example, priority = false, className = "" }: Exam
           src={resolved.src}
           alt={resolved.alt}
           fill
-          priority={priority}
+          preload={preload}
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 480px"
         />

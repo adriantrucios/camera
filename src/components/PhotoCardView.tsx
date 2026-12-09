@@ -25,7 +25,7 @@ export function PhotoCardView({ card }: PhotoCardViewProps) {
         <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--muted)]">{card.summary}</p>
       </header>
 
-      <ExampleMedia example={card.example} priority className="w-full" />
+      <ExampleMedia example={card.example} preload className="w-full" />
 
       <section className="panel p-5">
         <h2 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">

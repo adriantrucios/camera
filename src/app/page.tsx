@@ -133,7 +133,7 @@ export default function Home() {
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {fieldRecipes.map((recipe, index) => (
             <article key={recipe.id} className="panel overflow-hidden">
-              <ExampleMedia example={recipe.example} priority={index < 3} />
+              <ExampleMedia example={recipe.example} preload={index < 3} />
               <div className="space-y-3 p-4">
                 <h3 className="font-display text-2xl font-semibold uppercase text-[var(--ink)]">{recipe.scene}</h3>
                 <div className="flex flex-wrap gap-2">

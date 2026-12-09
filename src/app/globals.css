@@ -59,4 +59,18 @@ body {
   .setting-chip {
     border-color: #999;
   }
+
+  .panel,
+  article,
+  tr,
+  li {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  thead {
+    break-after: avoid;
+  }
 }
